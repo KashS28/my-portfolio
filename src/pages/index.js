@@ -6,7 +6,7 @@ import SkillDisplay from "../components/SkillDisplay";
 export default function Home() {
   const [particles, setParticles] = useState([]);
   const [currentTrack, setCurrentTrack] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
   const [progress, setProgress] = useState(0);
 
   // Experience data with durations in months - wrapped in useMemo
@@ -397,8 +397,7 @@ export default function Home() {
           <div style={{ width: '100vw', marginLeft: 'calc(-50vw + 50%)', padding: 'var(--space-lg)', background: 'linear-gradient(135deg, rgba(88, 166, 255, 0.03) 0%, rgba(248, 81, 73, 0.03) 100%)' }}>
             <div style={{ 
               display: 'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
-              gridTemplateRows: 'repeat(2, 1fr)',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',              gridTemplateRows: 'repeat(2, 1fr)',
               gap: 'var(--space-md)',
               maxWidth: '1200px',
               margin: '0 auto'
