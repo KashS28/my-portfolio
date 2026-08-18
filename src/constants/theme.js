@@ -124,7 +124,7 @@ export const EXPERIENCE_EMOJIS = {
   8: '✨', // Web Designer & Frontend SWE
 };
 
-export default {
+const theme = {
   COLORS,
   SPACING,
   TYPOGRAPHY,
@@ -134,3 +134,5 @@ export default {
   EXPERIENCE_COLORS,
   EXPERIENCE_EMOJIS,
 };
+
+export default theme;
