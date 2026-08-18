@@ -114,43 +114,57 @@ export default function Home() {
               {/* Now Playing Card */}
               <div style={{
                 display: 'flex',
-                alignItems: 'center',
-                gap: 'var(--space-sm)',
+                alignItems: 'flex-start',
+                gap: 'var(--space-md)',
                 marginBottom: 'var(--space-md)',
-                padding: 'var(--space-sm)',
+                padding: 'var(--space-md)',
                 background: 'var(--surface-bg)',
                 borderRadius: 'var(--radius-md)',
-                border: `2px solid ${currentExp.color}`
+                border: `2px solid ${currentExp.color}`,
+                boxShadow: `0 0 20px ${currentExp.color}20`
               }}>
                 {/* Album Art */}
                 <div style={{
-                  width: '70px',
-                  height: '70px',
+                  width: '80px',
+                  height: '80px',
+                  minWidth: '80px',
                   background: `linear-gradient(135deg, ${currentExp.color}, ${currentExp.color}dd)`,
                   borderRadius: 'var(--radius-md)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: '2rem',
+                  fontSize: '2.5rem',
                   flexShrink: 0,
                   boxShadow: `0 4px 16px ${currentExp.color}50`
                 }}>
-                  {currentTrack === 0 ? '🚂' : currentTrack === 1 ? '💻' : currentTrack === 2 ? '🤖' : 
+                  {currentTrack === 0 ? '🚂' : currentTrack === 1 ? '💻' : currentTrack === 2 ? '🤖' :
                    currentTrack === 3 ? '👨‍🏫' : currentTrack === 4 ? '🔬' : currentTrack === 5 ? '📊' :
                    currentTrack === 6 ? '🎨' : currentTrack === 7 ? '🎯' : '✨'}
                 </div>
-                
+
                 {/* Track Info */}
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 'var(--font-size-base)', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '2px' }}>
+                <div style={{ flex: 1, textAlign: 'left' }}>
+                  <div style={{ fontSize: 'var(--font-size-lg)', fontWeight: '800', color: 'var(--text-primary)', marginBottom: '4px' }}>
                     {currentExp.role}
                   </div>
-                  <div style={{ fontSize: 'var(--font-size-sm)', color: '#1DB954', fontWeight: '600' }}>
+                  <div style={{ fontSize: 'var(--font-size-base)', color: currentExp.color, fontWeight: '700', marginBottom: '8px' }}>
                     {currentExp.company}
                   </div>
-                  <div style={{ fontSize: '10px', color: 'var(--text-muted)', fontFamily: 'var(--font-family-mono)', marginTop: '2px' }}>
-                    {currentExp.period} • {currentExp.months} months
+                  <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontFamily: 'var(--font-family-mono)', marginBottom: '12px' }}>
+                    {currentExp.period} • {currentExp.months} months {currentExp.teamSize && `• Team: ${currentExp.teamSize}`}
                   </div>
+                  <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '8px 0', lineHeight: '1.4' }}>
+                    {currentExp.description}
+                  </p>
+                  {currentExp.achievements && currentExp.achievements.length > 0 && (
+                    <div style={{ marginTop: '12px', fontSize: '12px' }}>
+                      {currentExp.achievements.slice(0, 2).map((ach, idx) => (
+                        <div key={idx} style={{ color: currentExp.color, marginBottom: '4px', fontWeight: '500' }}>
+                          {ach}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Play/Pause Button */}

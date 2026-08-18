@@ -12,19 +12,35 @@ export const COLORS = {
   textSecondary: '#8b949e',
   textMuted: '#6e7681',
 
-  // Accents
-  accentPrimary: '#58a6ff',
-  accentSecondary: '#f85149',
-  accentSuccess: '#3fb950',
-  accentWarning: '#d29922',
+  // Accents - Modern Vibrant Palette
+  accentPrimary: '#58a6ff',      // Blue
+  accentSecondary: '#f85149',     // Red
+  accentSuccess: '#3fb950',       // Green
+  accentWarning: '#d29922',       // Orange
+
+  // Modern Gradient Colors
+  accentPurple: '#a371f7',        // Purple for ML/AI
+  accentTeal: '#14b8a6',          // Teal for Web
+  accentPink: '#ec4899',          // Pink for Design
+  accentCyan: '#06b6d4',          // Cyan for Data
+  accentLime: '#10b981',          // Lime for Research
+  accentAmber: '#f59e0b',         // Amber for Startups
 
   // Borders
   borderDefault: '#30363d',
   borderMuted: '#21262d',
+  borderGlow: 'rgba(88, 166, 255, 0.2)',
 
   // Social/Brands
   spotifyGreen: '#1DB954',
   githubBlue: '#58a6ff',
+
+  // Gradient aliases
+  gradientBlue: 'linear-gradient(135deg, #58a6ff, #14b8a6)',
+  gradientPurple: 'linear-gradient(135deg, #a371f7, #ec4899)',
+  gradientWarming: 'linear-gradient(135deg, #f59e0b, #f85149)',
+  gradientCool: 'linear-gradient(135deg, #06b6d4, #3fb950)',
+  gradientPremium: 'linear-gradient(135deg, #a371f7 0%, #ec4899 50%, #f85149 100%)',
 };
 
 export const SPACING = {

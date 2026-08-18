@@ -6,18 +6,34 @@
   --secondary-bg: #161b22;
   --surface-bg: #21262d;
   --surface-hover: #30363d;
-  
+
   --text-primary: #f0f6fc;
   --text-secondary: #8b949e;
   --text-muted: #6e7681;
-  
+
   --accent-primary: #58a6ff;
   --accent-secondary: #f85149;
   --accent-success: #3fb950;
   --accent-warning: #d29922;
-  
+
+  /* Modern Vibrant Colors */
+  --accent-purple: #a371f7;
+  --accent-teal: #14b8a6;
+  --accent-pink: #ec4899;
+  --accent-cyan: #06b6d4;
+  --accent-lime: #10b981;
+  --accent-amber: #f59e0b;
+
+  /* Gradients */
+  --gradient-blue: linear-gradient(135deg, #58a6ff, #14b8a6);
+  --gradient-purple: linear-gradient(135deg, #a371f7, #ec4899);
+  --gradient-warm: linear-gradient(135deg, #f59e0b, #f85149);
+  --gradient-cool: linear-gradient(135deg, #06b6d4, #3fb950);
+  --gradient-premium: linear-gradient(135deg, #a371f7 0%, #ec4899 50%, #f85149 100%);
+
   --border-default: #30363d;
   --border-muted: #21262d;
+  --border-glow: rgba(88, 166, 255, 0.2);
   
   /* Spacing */
   --space-xs: 0.25rem;
@@ -121,6 +137,68 @@ body {
   }
 }
 
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(88, 166, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(88, 166, 255, 0.4);
+  }
+}
+
+@keyframes skillFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .container {
   max-width: 1400px;
   margin: 0 auto;
@@ -133,23 +211,30 @@ body {
 h1, h2, h3, h4, h5, h6 {
   margin: 0 0 var(--space-lg) 0;
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: 700;
   text-align: center;
+  letter-spacing: -0.5px;
 }
 
 h1 {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: var(--gradient-premium);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: var(--space-xl);
+  font-weight: 800;
+  animation: fadeInDown 0.8s ease;
 }
 
 h2 {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
-  color: var(--accent-primary);
+  background: var(--gradient-blue);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: var(--space-lg);
+  transition: all var(--transition-base);
 }
 
 h3 {
@@ -250,7 +335,7 @@ section {
   border-radius: var(--radius-md);
   font-family: inherit;
   font-size: var(--font-size-base);
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-base);
   text-decoration: none;
@@ -258,22 +343,49 @@ section {
   background: var(--surface-bg);
   color: var(--text-primary);
   border: 1px solid var(--border-default);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-blue);
+  transition: left var(--transition-base);
+  z-index: -1;
 }
 
 .btn:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 10px 30px rgba(88, 166, 255, 0.3);
+  border-color: var(--accent-primary);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: var(--gradient-premium);
   color: white;
   border: none;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(163, 113, 247, 0.4);
 }
 
 .btn-secondary {
   background: var(--surface-bg);
   color: var(--text-primary);
+  border: 2px solid var(--accent-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-primary);
+  color: var(--primary-bg);
 }
 
 .experience-container,
