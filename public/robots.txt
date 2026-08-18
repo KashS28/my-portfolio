@@ -1,0 +1,41 @@
+# Kashish Shah - ML Engineer & Developer Portfolio
+# robots.txt - SEO optimized for recruiter discovery
+
+# Default rule - Allow all
+User-agent: *
+Allow: /
+Crawl-delay: 0.5
+
+# LinkedIn Bot - High priority (recruiters use LinkedIn)
+User-agent: LinkedInBot
+Allow: /
+Crawl-delay: 0
+
+# Google Bot - High priority
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Bing Bot - High priority
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0.5
+
+# Indeed Bot - High priority (job scrapers)
+User-agent: Indeed
+Allow: /
+
+# Other job boards
+User-agent: *bot
+Allow: /
+
+# Sitemaps for all crawlers
+Sitemap: https://kashish-shah.vercel.app/sitemap.xml
+
+# Disallow admin and private areas (if any)
+Disallow: /admin/
+Disallow: /_next/
+
+# Comments and forms
+Disallow: /*?*
+Allow: /

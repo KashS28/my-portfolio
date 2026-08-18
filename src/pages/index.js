@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import SkillDisplay from "../components/SkillDisplay";
+import RecruiterCTA from "../components/RecruiterCTA";
 
 export default function Home() {
   const [particles, setParticles] = useState([]);
@@ -418,6 +419,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Recruiter Call-to-Action */}
+        <RecruiterCTA />
       </main>
 
       <Footer />
