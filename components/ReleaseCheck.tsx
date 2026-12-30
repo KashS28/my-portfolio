@@ -14,6 +14,7 @@ const messages: Record<Stage, string> = {
 
 export default function ReleaseCheck() {
   const [stage, setStage] = useState<Stage>('idle');
+  const [isRevised, setIsRevised] = useState(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -21,6 +22,7 @@ export default function ReleaseCheck() {
   const run = () => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
+    setIsRevised(false);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
       setStage('flagged');
@@ -39,13 +41,13 @@ export default function ReleaseCheck() {
   return (
     <div className={`ins-check ins-check--${stage}`}>
       <div className="ins-check__top"><span>FICTIONAL PRODUCT COPY / SAMPLE 001</span><span>SIMULATED DEMO</span></div>
-      <div className="ins-check__draft"><span className="ins-kicker">GENERATED DRAFT</span><p>{stage === 'fixed' ? 'A lightweight daily moisturizer for a comfortable, hydrated feel.' : <>A lightweight daily moisturizer that <mark>cures eczema in 24 hours.</mark></>}</p></div>
+      <div className="ins-check__draft"><span className="ins-kicker">{isRevised ? 'REVISED SAMPLE' : 'GENERATED DRAFT'}</span><p>{isRevised ? 'A lightweight daily moisturizer for a comfortable, hydrated feel.' : <>A lightweight daily moisturizer that <mark>cures eczema in 24 hours.</mark></>}</p></div>
       <div className="ins-check__steps">
         <div><small>01 / DETERMINISTIC RULE</small><strong>{rule}</strong></div>
         <div><small>02 / AI JUDGE · SIMULATED</small><strong>{judge}</strong></div>
         <div><small>RELEASE VERDICT</small><strong>{verdict}</strong></div>
       </div>
-      <div className="ins-check__actions"><div><button type="button" onClick={run} disabled={stage === 'rules' || stage === 'judge'}>{completed ? 'Run again ↗' : 'Run release check ↗'}</button>{stage === 'flagged' && <button className="ins-check__fix" type="button" onClick={() => setStage('fixed')}>Show safer edit ↗</button>}</div><p role="status" aria-live="polite">{messages[stage]}</p></div>
+      <div className="ins-check__actions"><div><button type="button" onClick={run} disabled={stage === 'rules' || stage === 'judge'}>{completed ? 'Run again ↗' : 'Run release check ↗'}</button>{stage === 'flagged' && <button className="ins-check__fix" type="button" onClick={() => { setIsRevised(true); setStage('fixed'); }}>Show safer edit ↗</button>}</div><p role="status" aria-live="polite">{messages[stage]}</p></div>
       <p className="ins-check__note">Invented sample data. This shows a review idea, not Lily AI’s tools, clients, or internal process.</p>
     </div>
   );

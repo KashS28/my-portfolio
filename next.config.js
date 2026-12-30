@@ -53,6 +53,13 @@ const nextConfig = {
     ];
   },
 
+  async redirects() {
+    return [
+      { source: '/portfolio', destination: '/design', permanent: true },
+      { source: '/resume.pdf', destination: '/resume', permanent: false },
+    ];
+  },
+
   // Rewrites
   async rewrites() {
     return {
