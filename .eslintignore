@@ -1,0 +1,4 @@
+# Legacy Create React App source is not part of the current Next.js site.
+src/
+# Unused local draft, not included in the deployed application.
+components/ContactForm.tsx

@@ -1,3 +1,5 @@
+import { pageMetadata } from '../metadata';
+export const metadata = pageMetadata('Harmonetics', 'Harmonetics is a music-based communication experience for autistic toddlers.', '/harmonetics');
 import Link from 'next/link';
 
 export default function HarmoneticsPage() {

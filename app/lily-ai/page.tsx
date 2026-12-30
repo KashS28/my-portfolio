@@ -1,3 +1,5 @@
+import { pageMetadata } from '../metadata';
+export const metadata = pageMetadata('Lily AI', 'Kashish Shah’s work on evaluating and correcting AI-generated retail content at Lily AI.', '/lily-ai');
 import Link from 'next/link';
 
 export default function LilyAIPage() {
