@@ -1,10 +1,7 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../metadata';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'Résumé — Kashish Shah',
-  description: 'Kashish Shah’s public résumé: applied AI systems, product engineering, machine learning, and research.',
-};
+export const metadata = pageMetadata('Résumé', 'Kashish Shah’s résumé: applied AI systems, machine learning, product engineering, and research.', '/resume');
 
 export default function ResumePage() {
   return <main className="ins-resume" id="main-content">
