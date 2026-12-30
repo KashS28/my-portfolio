@@ -53,23 +53,6 @@ const nextConfig = {
     ];
   },
 
-  // Redirects
-  async redirects() {
-    return [
-      // Redirect old portfolio routes if needed
-      {
-        source: '/work',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/contact',
-        destination: '/#contact',
-        permanent: true,
-      },
-    ];
-  },
-
   // Rewrites
   async rewrites() {
     return {
