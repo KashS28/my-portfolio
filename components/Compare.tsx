@@ -1,0 +1,3 @@
+'use client';
+import { useState } from 'react';
+export default function Compare(){const [value,setValue]=useState(62);const heading='I build AI systems people can trust, and design how they feel to use.';return <><div className="cmp" style={{'--p':`${value}%`} as React.CSSProperties}><div className="face"><h1>{heading}</h1></div><div className="face code" aria-hidden="true"><div className="compare-heading">{heading}</div><span>h1 {'{'} font: 700 clamp(2.4rem, 7vw, 4.6rem) {'}'}</span></div><i aria-hidden="true" /></div><label className="ctl">Drag to compare design and code<input type="range" min="0" max="100" value={value} onChange={e=>setValue(Number(e.target.value))} /></label></>}
