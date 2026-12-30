@@ -34,8 +34,8 @@ export default function ReleaseCheck() {
   };
 
   const completed = stage === 'flagged' || stage === 'fixed';
-  const rule = stage === 'idle' ? 'Waiting to run' : stage === 'rules' ? 'Checking product claims…' : 'Flagged: medical claim has no supplied evidence';
-  const judge = stage === 'idle' || stage === 'rules' ? 'Waiting for rules…' : stage === 'judge' ? 'Reviewing claim and context…' : 'Flagged: “cures eczema in 24 hours” is unsupported';
+  const rule = stage === 'fixed' ? 'Original draft flagged: medical claim had no supplied evidence' : stage === 'idle' ? 'Waiting to run' : stage === 'rules' ? 'Checking product claims…' : 'Flagged: medical claim has no supplied evidence';
+  const judge = stage === 'fixed' ? 'Original draft flagged: claim was unsupported' : stage === 'idle' || stage === 'rules' ? 'Waiting for rules…' : stage === 'judge' ? 'Reviewing claim and context…' : 'Flagged: “cures eczema in 24 hours” is unsupported';
   const verdict = stage === 'fixed' ? 'Revised sample' : stage === 'flagged' ? 'Needs revision' : stage === 'idle' ? 'Not checked' : 'Checking';
 
   return (
@@ -47,7 +47,7 @@ export default function ReleaseCheck() {
         <div><small>02 / AI JUDGE · SIMULATED</small><strong>{judge}</strong></div>
         <div><small>RELEASE VERDICT</small><strong>{verdict}</strong></div>
       </div>
-      <div className="ins-check__actions"><div><button type="button" onClick={run} disabled={stage === 'rules' || stage === 'judge'}>{completed ? 'Run again ↗' : 'Run release check ↗'}</button>{stage === 'flagged' && <button className="ins-check__fix" type="button" onClick={() => { setIsRevised(true); setStage('fixed'); }}>Show safer edit ↗</button>}</div><p role="status" aria-live="polite">{messages[stage]}</p></div>
+      <div className="ins-check__actions"><div><button type="button" onClick={run} disabled={stage === 'rules' || stage === 'judge'}>{completed ? 'Run again ↗' : 'Run release check ↗'}</button>{(stage === 'flagged' || stage === 'fixed') && <button className="ins-check__fix" type="button" onClick={() => { setIsRevised(true); setStage('fixed'); }}>{stage === 'fixed' ? 'Safer edit shown' : 'Show safer edit ↗'}</button>}</div><p role="status" aria-live="polite">{messages[stage]}</p></div>
       <p className="ins-check__note">Invented sample data. This shows a review idea, not Lily AI’s tools, clients, or internal process.</p>
     </div>
   );
