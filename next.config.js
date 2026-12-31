@@ -56,6 +56,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/portfolio', destination: '/design', permanent: true },
+      { source: '/lily-ai', destination: '/work', permanent: false },
       { source: '/resume.pdf', destination: '/resume', permanent: false },
     ];
   },
