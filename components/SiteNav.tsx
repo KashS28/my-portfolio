@@ -1,2 +1,4 @@
+'use client';
 import Link from 'next/link';
-export default function SiteNav(){return <nav className="w site-nav" aria-label="Main navigation"><Link href="/">Home</Link><Link href="/work">Work</Link><Link href="/projects">Projects</Link><Link href="/design">Design</Link><Link href="/resume">Résumé</Link><Link href="/contact">Contact</Link></nav>}
+import { usePathname } from 'next/navigation';
+export default function SiteNav(){const path=usePathname(); const links=[['/','Home'],['/work','Work'],['/projects','Projects'],['/design','Design'],['/resume','Résumé'],['/contact','Contact']];return <nav className="w site-nav" aria-label="Main navigation">{links.map(([href,label])=><Link key={href} href={href} aria-current={(path===href || (path==='/harmonetics' && href==='/projects'))?'page':undefined}>{label}</Link>)}</nav>}
